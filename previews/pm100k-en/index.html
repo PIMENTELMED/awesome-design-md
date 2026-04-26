@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Protocol 100K — A Practice That Generates $100K/Month</title>
+<meta name="description" content="The strategic positioning system that has helped 475+ physicians across 41 specialties cross $100,000 per month in practice revenue." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --near-black: #141413;
+    --terracotta: #c96442;
+    --coral: #d97757;
+    --parchment: #f5f4ed;
+    --ivory: #faf9f5;
+    --white: #ffffff;
+    --warm-sand: #e8e6dc;
+    --dark-surface: #30302e;
+    --charcoal-warm: #4d4c48;
+    --olive-gray: #5e5d59;
+    --stone-gray: #87867f;
+    --dark-warm: #3d3d3a;
+    --warm-silver: #b0aea5;
+    --border-cream: #f0eee6;
+    --border-warm: #e8e6dc;
+    --ring-warm: #d1cfc5;
+
+    --serif: 'Source Serif 4', 'Source Serif Pro', Georgia, 'Times New Roman', serif;
+    --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--parchment);
+    color: var(--near-black);
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .container {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 28px;
+  }
+
+  .container-narrow {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0 28px;
+  }
+
+  /* Typography */
+  h1, h2, h3, h4 {
+    font-family: var(--serif);
+    font-weight: 500;
+    color: var(--near-black);
+    letter-spacing: -0.005em;
+  }
+
+  h1 {
+    font-size: clamp(2.4rem, 5.6vw, 4rem);
+    line-height: 1.10;
+  }
+
+  h2 {
+    font-size: clamp(1.9rem, 3.6vw, 3.25rem);
+    line-height: 1.2;
+  }
+
+  h3 {
+    font-size: clamp(1.4rem, 2.4vw, 2rem);
+    line-height: 1.2;
+  }
+
+  p {
+    color: var(--olive-gray);
+    line-height: 1.6;
+  }
+
+  .lead {
+    font-size: 1.25rem;
+    line-height: 1.6;
+    color: var(--charcoal-warm);
+  }
+
+  .eyebrow {
+    font-family: var(--sans);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    margin-bottom: 1.25rem;
+  }
+
+  .body-serif {
+    font-family: var(--serif);
+    font-size: 1.06rem;
+    line-height: 1.6;
+    color: var(--charcoal-warm);
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    font-family: var(--sans);
+    font-size: 1rem;
+    font-weight: 500;
+    text-decoration: none;
+    padding: 14px 26px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.2s ease;
+    letter-spacing: 0.01em;
+  }
+
+  .btn-primary {
+    background: var(--terracotta);
+    color: var(--ivory);
+    box-shadow: 0 0 0 1px var(--terracotta), 0 1px 2px rgba(20,20,19,0.06);
+  }
+
+  .btn-primary:hover {
+    background: var(--coral);
+    box-shadow: 0 0 0 1px var(--coral), 0 4px 14px rgba(201,100,66,0.25);
+    transform: translateY(-1px);
+  }
+
+  .btn-arrow {
+    display: inline-block;
+    transition: transform 0.2s ease;
+  }
+
+  .btn-primary:hover .btn-arrow {
+    transform: translateX(3px);
+  }
+
+  /* Top bar */
+  .topbar {
+    border-bottom: 1px solid var(--border-cream);
+    background: var(--parchment);
+  }
+
+  .topbar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 28px;
+    max-width: 1080px;
+    margin: 0 auto;
+  }
+
+  .brand {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 1.15rem;
+    color: var(--near-black);
+    letter-spacing: -0.01em;
+  }
+
+  .brand-mark {
+    color: var(--terracotta);
+  }
+
+  .topbar-meta {
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--stone-gray);
+  }
+
+  /* Hero */
+  .hero {
+    padding: 96px 0 88px;
+    border-bottom: 1px solid var(--border-cream);
+  }
+
+  .hero h1 {
+    margin-bottom: 1.5rem;
+    max-width: 18ch;
+  }
+
+  .hero .lead {
+    margin-bottom: 2.25rem;
+    max-width: 60ch;
+  }
+
+  .hero-cta-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    align-items: flex-start;
+  }
+
+  .micro-note {
+    font-size: 0.82rem;
+    color: var(--stone-gray);
+    line-height: 1.5;
+    max-width: 50ch;
+  }
+
+  /* Section */
+  section {
+    padding: 84px 0;
+    border-bottom: 1px solid var(--border-cream);
+  }
+
+  section.tight { padding: 56px 0; }
+
+  /* Pre-qualifier */
+  .qualifier {
+    background: var(--ivory);
+  }
+
+  .qualifier p + p {
+    margin-top: 1.1rem;
+  }
+
+  /* What you receive */
+  .receive h2 {
+    margin-bottom: 0.75rem;
+    max-width: 22ch;
+  }
+
+  .receive .lead {
+    margin-bottom: 3rem;
+    max-width: 56ch;
+  }
+
+  .receive-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .receive-card {
+    background: var(--ivory);
+    border: 1px solid var(--border-cream);
+    border-radius: 14px;
+    padding: 32px 28px;
+    box-shadow: 0 0 0 1px var(--border-cream);
+  }
+
+  .receive-card .num {
+    font-family: var(--serif);
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--terracotta);
+    margin-bottom: 14px;
+    display: block;
+  }
+
+  .receive-card h3 {
+    font-size: 1.3rem;
+    line-height: 1.25;
+    margin-bottom: 12px;
+  }
+
+  .receive-card p {
+    font-size: 0.98rem;
+    color: var(--olive-gray);
+  }
+
+  /* Stats banner */
+  .stats {
+    background: var(--near-black);
+    color: var(--warm-silver);
+    border-bottom: none;
+    text-align: center;
+  }
+
+  .stats .big {
+    font-family: var(--serif);
+    font-size: clamp(2.6rem, 5.2vw, 4.2rem);
+    font-weight: 500;
+    color: var(--ivory);
+    line-height: 1.1;
+    margin-bottom: 1rem;
+  }
+
+  .stats .big em {
+    font-style: italic;
+    color: var(--coral);
+  }
+
+  .stats .sub {
+    font-family: var(--sans);
+    font-size: 1.1rem;
+    color: var(--warm-silver);
+    max-width: 50ch;
+    margin: 0 auto;
+  }
+
+  /* Testimonials */
+  .testimonials h2 {
+    margin-bottom: 0.5rem;
+    max-width: 20ch;
+  }
+
+  .testimonials .lead {
+    margin-bottom: 3rem;
+  }
+
+  .testimonial-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .testimonial-card {
+    background: var(--ivory);
+    border: 1px solid var(--border-cream);
+    border-radius: 14px;
+    padding: 28px 26px;
+    box-shadow: 0 0 0 1px var(--border-cream);
+  }
+
+  .testimonial-card .quote {
+    font-family: var(--serif);
+    font-size: 1.06rem;
+    line-height: 1.55;
+    color: var(--charcoal-warm);
+    margin-bottom: 1.4rem;
+  }
+
+  .testimonial-card .meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-top: 1px solid var(--border-cream);
+    padding-top: 14px;
+  }
+
+  .avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--warm-sand);
+    color: var(--terracotta);
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 0 1px var(--ring-warm);
+  }
+
+  .meta-info .name {
+    font-family: var(--sans);
+    font-weight: 500;
+    color: var(--near-black);
+    font-size: 0.92rem;
+    line-height: 1.2;
+  }
+
+  .meta-info .role {
+    font-size: 0.82rem;
+    color: var(--stone-gray);
+  }
+
+  /* Mid CTA */
+  .mid-cta {
+    background: var(--ivory);
+    text-align: center;
+  }
+
+  .mid-cta h2 {
+    max-width: 24ch;
+    margin: 0 auto 1.25rem;
+  }
+
+  .mid-cta .lead {
+    max-width: 56ch;
+    margin: 0 auto 2.25rem;
+  }
+
+  /* About */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.7fr;
+    gap: 64px;
+    align-items: start;
+  }
+
+  .author-card {
+    background: var(--ivory);
+    border: 1px solid var(--border-cream);
+    border-radius: 16px;
+    padding: 28px;
+    box-shadow: 0 0 0 1px var(--border-cream);
+    position: sticky;
+    top: 32px;
+  }
+
+  .author-portrait {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 12px;
+    background:
+      radial-gradient(circle at 30% 30%, var(--coral) 0%, var(--terracotta) 50%, var(--dark-warm) 100%);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    color: var(--ivory);
+    font-family: var(--serif);
+    font-size: 4rem;
+    font-weight: 500;
+    padding-bottom: 24px;
+    margin-bottom: 20px;
+  }
+
+  .author-card .name {
+    font-family: var(--serif);
+    font-size: 1.4rem;
+    font-weight: 500;
+    color: var(--near-black);
+    margin-bottom: 6px;
+  }
+
+  .author-card .handle {
+    font-size: 0.9rem;
+    color: var(--terracotta);
+    margin-bottom: 16px;
+  }
+
+  .author-card .credentials {
+    font-size: 0.85rem;
+    color: var(--olive-gray);
+    line-height: 1.55;
+    border-top: 1px solid var(--border-cream);
+    padding-top: 14px;
+  }
+
+  .about h2 {
+    margin-bottom: 1.75rem;
+  }
+
+  .about-bio p {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: var(--charcoal-warm);
+    margin-bottom: 1.4rem;
+  }
+
+  .about-bio p:last-child {
+    color: var(--near-black);
+  }
+
+  /* Final CTA */
+  .final-cta {
+    background: var(--near-black);
+    color: var(--warm-silver);
+    text-align: center;
+    border-bottom: none;
+  }
+
+  .final-cta h2 {
+    color: var(--ivory);
+    max-width: 22ch;
+    margin: 0 auto 1.5rem;
+  }
+
+  .final-cta p {
+    color: var(--warm-silver);
+    max-width: 52ch;
+    margin: 0 auto 2.25rem;
+    font-size: 1.1rem;
+  }
+
+  /* Footer */
+  footer {
+    background: var(--near-black);
+    color: var(--warm-silver);
+    padding: 56px 0 40px;
+    border-top: 1px solid var(--dark-surface);
+  }
+
+  .footer-inner {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 28px;
+  }
+
+  .footer-brand {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    color: var(--ivory);
+    margin-bottom: 24px;
+  }
+
+  .disclaimer {
+    font-size: 0.8rem;
+    color: var(--warm-silver);
+    line-height: 1.65;
+    border-top: 1px solid var(--dark-surface);
+    padding-top: 20px;
+    margin-top: 28px;
+    max-width: 80ch;
+  }
+
+  .footer-meta {
+    font-size: 0.78rem;
+    color: var(--stone-gray);
+    margin-top: 18px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  /* Responsive */
+  @media (max-width: 860px) {
+    .receive-grid { grid-template-columns: 1fr; }
+    .testimonial-grid { grid-template-columns: 1fr; }
+    .about-grid { grid-template-columns: 1fr; gap: 36px; }
+    .author-card { position: static; max-width: 360px; }
+    .hero { padding: 64px 0 56px; }
+    section { padding: 60px 0; }
+  }
+
+  @media (max-width: 520px) {
+    .topbar-inner { padding: 14px 22px; }
+    .topbar-meta { display: none; }
+    .container, .container-narrow { padding: 0 22px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">Protocol <span class="brand-mark">100K</span></div>
+    <div class="topbar-meta">By Invitation</div>
+  </div>
+</header>
+
+<!-- Hero -->
+<section class="hero" style="border-bottom: 1px solid var(--border-cream);">
+  <div class="container-narrow">
+    <div class="eyebrow">The 100K Medical Protocol</div>
+    <h1>The roadmap to a profitable medical position &mdash; and a practice generating $100,000 a month.</h1>
+    <p class="lead">475+ physicians across 41 specialties have crossed the $100K/month mark, generating more than $40M in combined practice revenue in just 12 months.</p>
+    <div class="hero-cta-row">
+      <a href="#apply" class="btn btn-primary">Apply for a seat <span class="btn-arrow">&rarr;</span></a>
+      <p class="micro-note">Submitting an application does not guarantee a seat. We carefully select physicians based on personal values and current stage of practice.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Pre-qualifier -->
+<section class="qualifier">
+  <div class="container-narrow">
+    <h2>This isn&rsquo;t a course. It&rsquo;s a selection.</h2>
+    <p class="lead" style="margin-top: 1.25rem;">The 100K Protocol is built for physicians seeking strategic positioning and accelerated revenue growth within 30 days &mdash; not for those looking for another generic business webinar.</p>
+    <p class="body-serif" style="margin-top: 1.6rem;">Our team reviews every application personally. The doctors we accept share two qualities: a clear technical foundation in their specialty, and the willingness to step into the role of a strategic operator of their own practice.</p>
+  </div>
+</section>
+
+<!-- What you receive -->
+<section class="receive">
+  <div class="container">
+    <h2>What you receive when your application is approved</h2>
+    <p class="lead">A working diagnostic of where your practice stands today &mdash; and the precise sequence of moves that turns it into a $100K/month operation.</p>
+    <div class="receive-grid">
+      <div class="receive-card">
+        <span class="num">01</span>
+        <h3>Practice diagnostic</h3>
+        <p>A full read of your current practice model &mdash; pricing, positioning, capacity, and the bottlenecks holding your monthly revenue below the line you want.</p>
+      </div>
+      <div class="receive-card">
+        <span class="num">02</span>
+        <h3>Opportunity map</h3>
+        <p>Identification of the specific opportunities available to you in modern medicine to build your own Medical Empire &mdash; matched to your specialty and market.</p>
+      </div>
+      <div class="receive-card">
+        <span class="num">03</span>
+        <h3>Where to start</h3>
+        <p>A clear overview of where to begin so you see meaningful results as quickly as possible &mdash; not a 12-month theoretical plan you&rsquo;ll never execute.</p>
+      </div>
+      <div class="receive-card">
+        <span class="num">04</span>
+        <h3>The 30-day path</h3>
+        <p>A step-by-step roadmap to break free from the on-call cycle and reach the professional standing &mdash; and income &mdash; you&rsquo;ve been working toward.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Stats -->
+<section class="stats tight">
+  <div class="container-narrow">
+    <p class="big"><em>$40M+</em> generated</p>
+    <p class="sub">By physicians across 39+ specialties inside the ecosystem &mdash; in a single year.</p>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section class="testimonials">
+  <div class="container">
+    <h2>Some of the messages we receive every day</h2>
+    <p class="lead">From physicians who stopped trading hours for shifts and started building practices that compound.</p>
+    <div class="testimonial-grid">
+      <div class="testimonial-card">
+        <p class="quote">&ldquo;I went from $80 consultations and burnout to selling $30K care programs. The unlock wasn&rsquo;t a new technique &mdash; it was finally seeing my practice as a business.&rdquo;</p>
+        <div class="meta">
+          <div class="avatar">M</div>
+          <div class="meta-info">
+            <div class="name">Dr. M. &mdash; Internal Medicine</div>
+            <div class="role">Member, 8 months</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <p class="quote">&ldquo;In the first 30 days I billed what used to take me six months. The protocol forced me to stop competing on price and start positioning on outcomes.&rdquo;</p>
+        <div class="meta">
+          <div class="avatar">R</div>
+          <div class="meta-info">
+            <div class="name">Dr. R. &mdash; Endocrinology</div>
+            <div class="role">Member, 14 months</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <p class="quote">&ldquo;I have three board certifications and was still stuck. What was missing wasn&rsquo;t medical &mdash; it was strategic. That&rsquo;s exactly what this protocol gave me.&rdquo;</p>
+        <div class="meta">
+          <div class="avatar">A</div>
+          <div class="meta-info">
+            <div class="name">Dr. A. &mdash; Orthopedics</div>
+            <div class="role">Member, 6 months</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Mid CTA -->
+<section class="mid-cta">
+  <div class="container-narrow">
+    <h2>Ready to leave the on-call grind and live from your practice alone?</h2>
+    <p class="lead">You&rsquo;re one step away from what&rsquo;s already reality for 300+ physicians: high revenue, recognition, and the freedom to practice on your own terms.</p>
+    <a href="#apply" class="btn btn-primary">Apply for a seat <span class="btn-arrow">&rarr;</span></a>
+  </div>
+</section>
+
+<!-- About -->
+<section class="about">
+  <div class="container">
+    <div class="about-grid">
+      <aside class="author-card">
+        <div class="author-portrait">JP</div>
+        <div class="name">Dr. Juliano Pimentel</div>
+        <div class="handle">@drjulianopimentel</div>
+        <div class="credentials">
+          MD &middot; PT &middot; National &amp; international clinical credentials &middot; Doctorate candidate, Business Administration (United States) &middot; Co-founder &amp; CEO, Comando Imperial.
+        </div>
+      </aside>
+      <div class="about-bio">
+        <h2>The architect behind the protocol</h2>
+        <p>Dr. Juliano Pimentel is a recognized authority in medicine. He holds degrees in Medicine and Physical Therapy, multiple national and international clinical credentials, and is currently completing his Doctorate in Business Administration in the United States.</p>
+        <p>With more than 5 million followers and over 100,000 students across 73+ countries, his online education businesses have generated more than $30M in revenue. He is co-founder and CEO of Comando Imperial.</p>
+        <p>Through Im&peacute;rio M&eacute;dico (Medical Empire), he has helped 850+ physicians across 41+ specialties cross $100K per month in their practice. Many of these doctors had years of training and multiple specialty certifications, but were stuck &mdash; seeing patients for $80 a visit and capping out around $30K/month in revenue.</p>
+        <p>Today, those same physicians offer $30K care programs and reach in 30 days what previously took six months. The combined result: more than $220M generated by physicians inside the ecosystem.</p>
+        <p>Im&peacute;rio M&eacute;dico is the bridge between the technical physician and the strategic physician &mdash; the doctor who claims their authority, prices their care fairly, and turns their practice into a real source of financial freedom in the months and years ahead.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Final CTA -->
+<section class="final-cta" id="apply">
+  <div class="container-narrow">
+    <h2>Your practice can do this. The question is when you decide to start.</h2>
+    <p>Seats are limited and selected by application. If you&rsquo;re a physician serious about strategic positioning and accelerated revenue, apply now &mdash; we&rsquo;ll be in touch within 48 hours.</p>
+    <a href="#" class="btn btn-primary">Apply for a seat <span class="btn-arrow">&rarr;</span></a>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">Protocol <span style="color: var(--terracotta);">100K</span></div>
+    <p style="font-size: 0.92rem; color: var(--warm-silver); max-width: 60ch;">A strategic positioning and revenue ecosystem for physicians who are done trading hours for shifts.</p>
+    <p class="disclaimer">
+      <strong style="color: var(--ivory);">Earnings disclaimer.</strong> The revenue figures referenced on this page represent the aggregate results of physicians who have participated in Im&peacute;rio M&eacute;dico programs. Individual results vary based on specialty, market, capacity, effort, regulatory environment, and other factors. The figures are illustrative and are not a guarantee or projection of any specific result you will achieve. This program is an educational and business-coaching ecosystem; it does not constitute medical, legal, financial, or tax advice. Testimonials are real but have been edited for length and clarity; results described are not typical.
+    </p>
+    <div class="footer-meta">&copy; 2026 Protocol 100K &middot; All rights reserved</div>
+  </div>
+</footer>
+
+</body>
+</html>
