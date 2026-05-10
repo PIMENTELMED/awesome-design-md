@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude — Built with DESIGN.md</title>
+<style>
+  :root {
+    --parchment: #f5f4ed;
+    --ivory: #faf9f5;
+    --white: #ffffff;
+    --warm-sand: #e8e6dc;
+    --near-black: #141413;
+    --dark-surface: #30302e;
+    --terracotta: #c96442;
+    --coral: #d97757;
+    --charcoal-warm: #4d4c48;
+    --olive-gray: #5e5d59;
+    --stone-gray: #87867f;
+    --dark-warm: #3d3d3a;
+    --warm-silver: #b0aea5;
+    --border-cream: #f0eee6;
+    --border-warm: #e8e6dc;
+    --border-dark: #30302e;
+    --ring-warm: #d1cfc5;
+
+    --serif: "Anthropic Serif", Georgia, "Times New Roman", serif;
+    --sans: "Anthropic Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+    --mono: "Anthropic Mono", "SF Mono", Menlo, Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--parchment);
+    color: var(--near-black);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.60;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ------- NAV ------- */
+  nav {
+    position: sticky;
+    top: 0;
+    background: var(--parchment);
+    border-bottom: 1px solid var(--border-cream);
+    z-index: 100;
+  }
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .logo {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--near-black);
+    letter-spacing: -0.2px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .logo-mark {
+    width: 22px;
+    height: 22px;
+    background: var(--terracotta);
+    border-radius: 50%;
+    display: inline-block;
+  }
+  .nav-links {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-family: var(--sans);
+    font-size: 15px;
+    font-weight: 400;
+    color: var(--olive-gray);
+    text-decoration: none;
+    transition: color 0.15s ease;
+  }
+  .nav-links a:hover { color: var(--near-black); }
+
+  /* ------- BUTTONS ------- */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--sans);
+    font-size: 15px;
+    font-weight: 500;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    transition: box-shadow 0.18s ease, transform 0.05s ease;
+  }
+  .btn:active { transform: translateY(1px); }
+
+  .btn-primary {
+    background: var(--terracotta);
+    color: var(--ivory);
+    padding: 10px 18px;
+    border-radius: 12px;
+    box-shadow: 0 0 0 1px var(--terracotta);
+  }
+  .btn-primary:hover {
+    background: var(--coral);
+    box-shadow: 0 0 0 1px var(--coral), 0 4px 24px rgba(201, 100, 66, 0.20);
+  }
+
+  .btn-sand {
+    background: var(--warm-sand);
+    color: var(--charcoal-warm);
+    padding: 8px 16px;
+    border-radius: 8px;
+    box-shadow: 0 0 0 1px var(--ring-warm);
+  }
+  .btn-sand:hover { box-shadow: 0 0 0 1px var(--charcoal-warm); }
+
+  .btn-white {
+    background: var(--white);
+    color: var(--near-black);
+    padding: 8px 16px;
+    border-radius: 12px;
+    box-shadow: 0 0 0 1px var(--border-cream);
+  }
+  .btn-white:hover { background: var(--warm-sand); }
+
+  .btn-dark {
+    background: var(--dark-surface);
+    color: var(--ivory);
+    padding: 8px 16px;
+    border-radius: 8px;
+    box-shadow: 0 0 0 1px var(--dark-surface);
+  }
+  .btn-dark:hover { background: var(--near-black); }
+
+  /* ------- HERO ------- */
+  .hero {
+    padding: 96px 0 80px;
+    text-align: center;
+  }
+  .eyebrow {
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--stone-gray);
+    margin-bottom: 24px;
+  }
+  .hero h1 {
+    font-family: var(--serif);
+    font-size: 64px;
+    font-weight: 500;
+    line-height: 1.10;
+    letter-spacing: -0.5px;
+    color: var(--near-black);
+    margin-bottom: 24px;
+    max-width: 860px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .hero p.lead {
+    font-family: var(--sans);
+    font-size: 20px;
+    line-height: 1.60;
+    color: var(--olive-gray);
+    max-width: 620px;
+    margin: 0 auto 36px;
+  }
+  .hero-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  /* ------- DECORATIVE ILLUSTRATION ------- */
+  .illustration {
+    margin: 64px auto 0;
+    max-width: 980px;
+    background: var(--ivory);
+    border: 1px solid var(--border-cream);
+    border-radius: 32px;
+    padding: 48px 32px;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.05);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 320px;
+  }
+  .illustration svg { max-width: 100%; height: auto; }
+
+  /* ------- FEATURES ------- */
+  section.features {
+    padding: 96px 0;
+  }
+  .section-head {
+    max-width: 720px;
+    margin: 0 auto 64px;
+    text-align: center;
+  }
+  .section-head h2 {
+    font-family: var(--serif);
+    font-size: 52px;
+    font-weight: 500;
+    line-height: 1.20;
+    color: var(--near-black);
+    margin-bottom: 20px;
+    letter-spacing: -0.4px;
+  }
+  .section-head p {
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.60;
+    color: var(--olive-gray);
+  }
+  .feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .feature-card {
+    background: var(--ivory);
+    border: 1px solid var(--border-cream);
+    border-radius: 16px;
+    padding: 32px 28px;
+    transition: box-shadow 0.2s ease;
+  }
+  .feature-card:hover {
+    box-shadow: 0 0 0 1px var(--ring-warm), 0 4px 24px rgba(0, 0, 0, 0.05);
+  }
+  .feature-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background: var(--warm-sand);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    color: var(--terracotta);
+  }
+  .feature-card h3 {
+    font-family: var(--serif);
+    font-size: 25px;
+    font-weight: 500;
+    line-height: 1.20;
+    color: var(--near-black);
+    margin-bottom: 12px;
+  }
+  .feature-card p {
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.60;
+    color: var(--olive-gray);
+  }
+
+  /* ------- DARK SECTION (model comparison) ------- */
+  section.dark-section {
+    background: var(--near-black);
+    color: var(--ivory);
+    padding: 112px 0;
+  }
+  .dark-section .section-head h2 { color: var(--ivory); }
+  .dark-section .section-head p { color: var(--warm-silver); }
+  .model-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .model-card {
+    background: var(--dark-surface);
+    border: 1px solid var(--dark-surface);
+    border-radius: 16px;
+    padding: 32px 28px;
+  }
+  .model-card .badge {
+    display: inline-block;
+    font-family: var(--sans);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--coral);
+    background: rgba(217, 119, 87, 0.10);
+    padding: 4px 10px;
+    border-radius: 24px;
+    margin-bottom: 20px;
+  }
+  .model-card h3 {
+    font-family: var(--serif);
+    font-size: 32px;
+    font-weight: 500;
+    line-height: 1.10;
+    color: var(--ivory);
+    margin-bottom: 8px;
+  }
+  .model-card .tier {
+    font-family: var(--sans);
+    font-size: 13px;
+    color: var(--stone-gray);
+    margin-bottom: 20px;
+  }
+  .model-card p {
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.60;
+    color: var(--warm-silver);
+    margin-bottom: 24px;
+  }
+  .model-card .caps {
+    list-style: none;
+    border-top: 1px solid var(--dark-warm);
+    padding-top: 20px;
+  }
+  .model-card .caps li {
+    font-family: var(--sans);
+    font-size: 14px;
+    color: var(--warm-silver);
+    padding: 6px 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .model-card .caps li::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    background: var(--coral);
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  /* ------- CTA SECTION ------- */
+  section.cta {
+    padding: 112px 0;
+    text-align: center;
+  }
+  .cta h2 {
+    font-family: var(--serif);
+    font-size: 52px;
+    font-weight: 500;
+    line-height: 1.20;
+    color: var(--near-black);
+    margin-bottom: 20px;
+    letter-spacing: -0.4px;
+  }
+  .cta p {
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.60;
+    color: var(--olive-gray);
+    max-width: 560px;
+    margin: 0 auto 32px;
+  }
+
+  /* ------- FOOTER ------- */
+  footer {
+    background: var(--parchment);
+    border-top: 1px solid var(--border-warm);
+    padding: 56px 0 40px;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 48px;
+    margin-bottom: 40px;
+  }
+  .footer-brand p {
+    font-family: var(--sans);
+    font-size: 14px;
+    color: var(--stone-gray);
+    margin-top: 12px;
+    max-width: 280px;
+    line-height: 1.60;
+  }
+  .footer-col h4 {
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--stone-gray);
+    margin-bottom: 16px;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col li { margin-bottom: 10px; }
+  .footer-col a {
+    font-family: var(--sans);
+    font-size: 15px;
+    color: var(--olive-gray);
+    text-decoration: none;
+  }
+  .footer-col a:hover { color: var(--near-black); }
+  .footer-bottom {
+    border-top: 1px solid var(--border-cream);
+    padding-top: 24px;
+    font-family: var(--sans);
+    font-size: 13px;
+    color: var(--stone-gray);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  /* ------- RESPONSIVE ------- */
+  @media (max-width: 991px) {
+    .hero h1 { font-size: 48px; }
+    .section-head h2, .cta h2 { font-size: 40px; }
+    .feature-grid, .model-grid { grid-template-columns: repeat(2, 1fr); }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 640px) {
+    .hero { padding: 64px 0 48px; }
+    .hero h1 { font-size: 36px; }
+    .hero p.lead { font-size: 17px; }
+    .section-head h2, .cta h2 { font-size: 32px; }
+    .feature-grid, .model-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+    .illustration { padding: 32px 20px; min-height: 220px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="logo">
+      <span class="logo-mark"></span>
+      Claude
+    </a>
+    <ul class="nav-links">
+      <li><a href="#features">Features</a></li>
+      <li><a href="#models">Models</a></li>
+      <li><a href="#">Research</a></li>
+      <li><a href="#">Pricing</a></li>
+      <li><a href="#">Docs</a></li>
+    </ul>
+    <a href="#cta" class="btn btn-primary">Try Claude</a>
+  </div>
+</nav>
+
+<section class="hero container">
+  <div class="eyebrow">Built with DESIGN.md</div>
+  <h1>A thoughtful AI, built with the same care as a well-bound book.</h1>
+  <p class="lead">Claude is an AI assistant that thinks deeply, writes clearly, and helps you do your best work — across writing, code, analysis, and ideas.</p>
+  <div class="hero-actions">
+    <a href="#cta" class="btn btn-primary">Start chatting</a>
+    <a href="#features" class="btn btn-sand">Read the docs</a>
+  </div>
+
+  <div class="illustration" aria-hidden="true">
+    <svg viewBox="0 0 720 280" xmlns="http://www.w3.org/2000/svg">
+      <!-- organic, hand-drawn-feeling shapes in terracotta, near-black, muted green -->
+      <defs>
+        <filter id="rough">
+          <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" />
+          <feDisplacementMap in="SourceGraphic" scale="2" />
+        </filter>
+      </defs>
+      <!-- soft cream backdrop ellipse -->
+      <ellipse cx="360" cy="160" rx="320" ry="90" fill="#f0eee6" />
+      <!-- terracotta sun -->
+      <circle cx="220" cy="120" r="56" fill="#c96442" opacity="0.92" />
+      <!-- muted green leaf shape -->
+      <path d="M 380 80 C 460 60, 540 100, 560 180 C 500 200, 420 180, 380 140 Z"
+            fill="#7a8466" opacity="0.85" />
+      <!-- near-black reading line -->
+      <path d="M 120 220 Q 360 180 600 220" stroke="#141413" stroke-width="3" fill="none" stroke-linecap="round" />
+      <!-- small decorative dots -->
+      <circle cx="140" cy="80" r="5" fill="#141413" />
+      <circle cx="600" cy="100" r="7" fill="#c96442" />
+      <circle cx="500" cy="60" r="4" fill="#141413" />
+      <!-- organic squiggle -->
+      <path d="M 60 160 C 80 140, 100 180, 120 160 S 160 140, 180 160"
+            stroke="#3d3d3a" stroke-width="2.5" fill="none" stroke-linecap="round" />
+    </svg>
+  </div>
+</section>
+
+<section class="features container" id="features">
+  <div class="section-head">
+    <h2>Designed for the long read.</h2>
+    <p>Generous spacing, considered typography, and a warm palette — every feature is built to feel like a place you want to spend time.</p>
+  </div>
+  <div class="feature-grid">
+    <div class="feature-card">
+      <div class="feature-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h10M4 18h16"/></svg>
+      </div>
+      <h3>Long-form thinking</h3>
+      <p>Claude can hold an entire book in context, reason across hundreds of pages, and return answers that respect the whole document.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+      </div>
+      <h3>Capable at code</h3>
+      <p>From quick refactors to multi-file changes, Claude reads your repo, plans the work, and ships it with care.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      </div>
+      <h3>Built to be safe</h3>
+      <p>Trained with Constitutional AI for honesty, helpfulness, and harmlessness — a model you can hand the keys to.</p>
+    </div>
+  </div>
+</section>
+
+<section class="dark-section" id="models">
+  <div class="container">
+    <div class="section-head">
+      <h2>Three models. One family.</h2>
+      <p>From the deepest reasoning to the fastest response, choose the model that fits the moment.</p>
+    </div>
+    <div class="model-grid">
+      <div class="model-card">
+        <span class="badge">Most capable</span>
+        <h3>Opus 4.5</h3>
+        <div class="tier">For research, hard reasoning, agentic work</div>
+        <p>Claude's flagship — built for the problems that take a beat to think through.</p>
+        <ul class="caps">
+          <li>Deepest reasoning</li>
+          <li>Agentic coding</li>
+          <li>Long-context analysis</li>
+        </ul>
+      </div>
+      <div class="model-card">
+        <span class="badge">Balanced</span>
+        <h3>Sonnet 4.6</h3>
+        <div class="tier">For everyday work and production apps</div>
+        <p>The model most teams reach for first — capable, fast, and remarkably consistent.</p>
+        <ul class="caps">
+          <li>Fast and capable</li>
+          <li>Great at code</li>
+          <li>Production-ready</li>
+        </ul>
+      </div>
+      <div class="model-card">
+        <span class="badge">Fastest</span>
+        <h3>Haiku 4.5</h3>
+        <div class="tier">For latency-sensitive workflows</div>
+        <p>Snappy, lightweight, and built for the moments you need an answer right now.</p>
+        <ul class="caps">
+          <li>Sub-second responses</li>
+          <li>High throughput</li>
+          <li>Cost efficient</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta container" id="cta">
+  <h2>Start a conversation.</h2>
+  <p>Try Claude on the web, in the desktop app, or call the API. Free to start, no credit card required.</p>
+  <div class="hero-actions">
+    <a href="#" class="btn btn-primary">Try Claude free</a>
+    <a href="#" class="btn btn-white">Read the docs</a>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="logo">
+          <span class="logo-mark"></span>
+          Claude
+        </a>
+        <p>An AI assistant for the work that takes thinking — built with care by Anthropic.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Product</h4>
+        <ul>
+          <li><a href="#">Claude</a></li>
+          <li><a href="#">API</a></li>
+          <li><a href="#">Pricing</a></li>
+          <li><a href="#">Enterprise</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Research</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">News</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="#">Docs</a></li>
+          <li><a href="#">Help</a></li>
+          <li><a href="#">Status</a></li>
+          <li><a href="#">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Anthropic-inspired demo.</span>
+      <span>Built from <code style="font-family: var(--mono); font-size: 13px; color: var(--charcoal-warm);">DESIGN.md</code></span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
